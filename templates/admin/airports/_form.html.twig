@@ -1,0 +1,76 @@
+{% macro render_runway_row(index, runway) %}
+    <div class="runway-row" data-index="{{ index }}">
+        <input type="text" name="runway_number[]" value="{{ runway.number ?? '' }}" placeholder="Numero" required>
+        <input type="number" name="runway_length[]" value="{{ runway.length ?? '' }}" placeholder="Lunghezza (metri)" min="0" step="0.1" required>
+        <button type="button" class="runway-remove" aria-label="Rimuovi pista">&times;</button>
+    </div>
+{% endmacro %}
+
+{% import _self as formMacros %}
+
+<form method="post" class="airport-form">
+    <div class="form-grid">
+        <label>
+            Nome
+            <input type="text" name="name" value="{{ form.name }}" required>
+        </label>
+        <label>
+            Codice DCS
+            <input type="text" name="dcs_code" value="{{ form.dcs_code }}" required>
+        </label>
+        <label>
+            TACAN
+            <input type="text" name="tacan" value="{{ form.tacan }}">
+        </label>
+    </div>
+
+    <div class="form-section">
+        <div class="section-title">
+            <h3>Piste</h3>
+            <button type="button" class="add-runway">Aggiungi pista</button>
+        </div>
+        <div id="runway-container">
+            {% set runways = form.runways %}
+            {% if runways is empty %}
+                {% set runways = [{'number':'','length':''}] %}
+            {% endif %}
+            {% for runway in runways %}
+                {{ formMacros.render_runway_row(loop.index0, runway) }}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="form-section">
+        <div class="section-title">
+            <h3>Frequenze</h3>
+            <button type="button" class="add-frequency">Aggiungi frequenza</button>
+        </div>
+        <div id="frequency-container">
+            {% set frequencies = form.frequencies %}
+            {% if frequencies is empty %}
+                {% set frequencies = [''] %}
+            {% endif %}
+            {% for frequency in frequencies %}
+                <div class="frequency-row" data-index="{{ loop.index0 }}">
+                    <input type="number" name="frequency[]" value="{{ frequency }}" step="0.001" min="0" placeholder="Frequenza (MHz)" required>
+                    <button type="button" class="frequency-remove" aria-label="Rimuovi frequenza">&times;</button>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if errors is defined and errors %}
+        <div class="form-errors">
+            <ul>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="form-actions">
+        <a href="{{ path('admin_airports_list') }}" class="btn-secondary">Annulla</a>
+        <button type="submit" class="btn-primary">Salva</button>
+    </div>
+</form>

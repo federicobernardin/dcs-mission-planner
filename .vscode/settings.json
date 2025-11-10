@@ -1,0 +1,20 @@
+{
+    "intelephense.environment.phpVersion": "8.4",
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "127.0.0.1",
+            "port": 63036,
+            "driver": "MariaDB",
+            "name": "airports",
+            "database": "db",
+            "username": "db",
+            "password": "db"
+        }
+    ]
+}

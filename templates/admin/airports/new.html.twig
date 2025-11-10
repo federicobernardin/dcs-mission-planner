@@ -1,0 +1,18 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nuovo aeroporto | Console amministrativa{% endblock %}
+
+{% block extra_head %}
+    {{ include('admin/airports/_form_styles.html.twig') }}
+{% endblock %}
+
+{% block body %}
+    <div class="panel">
+        <h2>Nuovo aeroporto</h2>
+        {% include 'admin/airports/_form.html.twig' %}
+    </div>
+{% endblock %}
+
+{% block extra_scripts %}
+    {{ include('admin/airports/_form_scripts.html.twig') }}
+{% endblock %}

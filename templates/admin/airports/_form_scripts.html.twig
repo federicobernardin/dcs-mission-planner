@@ -1,0 +1,113 @@
+<script>
+(function () {
+    const runwayContainer = document.getElementById('runway-container');
+    const addRunwayBtn = document.querySelector('.add-runway');
+    const frequencyContainer = document.getElementById('frequency-container');
+    const addFrequencyBtn = document.querySelector('.add-frequency');
+
+    function createRunwayRow(numberValue = '', lengthValue = '') {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'runway-row';
+
+        const numberInput = document.createElement('input');
+        numberInput.type = 'text';
+        numberInput.name = 'runway_number[]';
+        numberInput.required = true;
+        numberInput.placeholder = 'Numero';
+        numberInput.value = numberValue;
+
+        const lengthInput = document.createElement('input');
+        lengthInput.type = 'number';
+        lengthInput.name = 'runway_length[]';
+        lengthInput.required = true;
+        lengthInput.min = '0';
+        lengthInput.step = '0.1';
+        lengthInput.placeholder = 'Lunghezza (metri)';
+        lengthInput.value = lengthValue;
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'runway-remove';
+        removeButton.innerText = '×';
+        removeButton.addEventListener('click', () => {
+            if (runwayContainer.children.length > 1) {
+                runwayContainer.removeChild(wrapper);
+            } else {
+                numberInput.value = '';
+                lengthInput.value = '';
+            }
+        });
+
+        wrapper.appendChild(numberInput);
+        wrapper.appendChild(lengthInput);
+        wrapper.appendChild(removeButton);
+
+        return wrapper;
+    }
+
+    function createFrequencyRow(value = '') {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'frequency-row';
+
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.name = 'frequency[]';
+        input.placeholder = 'Frequenza (MHz)';
+        input.required = true;
+        input.step = '0.001';
+        input.min = '0';
+        input.value = value;
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'frequency-remove';
+        removeButton.innerText = '×';
+        removeButton.addEventListener('click', () => {
+            if (frequencyContainer.children.length > 1) {
+                frequencyContainer.removeChild(wrapper);
+            } else {
+                input.value = '';
+            }
+        });
+
+        wrapper.appendChild(input);
+        wrapper.appendChild(removeButton);
+
+        return wrapper;
+    }
+
+    if (addRunwayBtn) {
+        addRunwayBtn.addEventListener('click', () => {
+            runwayContainer.appendChild(createRunwayRow());
+        });
+    }
+
+    if (addFrequencyBtn) {
+        addFrequencyBtn.addEventListener('click', () => {
+            frequencyContainer.appendChild(createFrequencyRow());
+        });
+    }
+
+    runwayContainer?.querySelectorAll('.runway-remove').forEach((button) => {
+        button.addEventListener('click', (event) => {
+            const wrapper = event.currentTarget.closest('.runway-row');
+            if (wrapper && runwayContainer.children.length > 1) {
+                runwayContainer.removeChild(wrapper);
+            } else if (wrapper) {
+                wrapper.querySelectorAll('input').forEach((input) => (input.value = ''));
+            }
+        });
+    });
+
+    frequencyContainer?.querySelectorAll('.frequency-remove').forEach((button) => {
+        button.addEventListener('click', (event) => {
+            const wrapper = event.currentTarget.closest('.frequency-row');
+            if (wrapper && frequencyContainer.children.length > 1) {
+                frequencyContainer.removeChild(wrapper);
+            } else if (wrapper) {
+                wrapper.querySelector('input').value = '';
+            }
+        });
+    });
+})();
+</script>

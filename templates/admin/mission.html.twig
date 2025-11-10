@@ -1,0 +1,17 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Mission Viewer | Console amministrativa{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="/css/mission.css">
+{% endblock %}
+
+{% block body %}
+    <div id="mission-root">Caricamento missione...</div>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="/js/mission-app.js"></script>
+{% endblock %}

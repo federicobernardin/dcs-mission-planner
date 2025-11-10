@@ -1,0 +1,56 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Aeroporti | Console amministrativa{% endblock %}
+
+{% block body %}
+    <div class="panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+            <h2>Aeroporti</h2>
+            <a href="{{ path('admin_airports_new') }}" style="padding:0.45rem 0.8rem;border-radius:6px;background:rgba(22,163,74,0.7);border:1px solid rgba(34,197,94,0.6);color:#f8fafc;text-decoration:none;font-weight:600;">Nuovo aeroporto</a>
+        </div>
+        {% if airports is empty %}
+            <p style="opacity:0.7;">Nessun aeroporto registrato.</p>
+        {% else %}
+            <div style="margin-top:1rem;overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;">
+                    <thead>
+                        <tr style="text-align:left;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
+                            <th style="padding:0.5rem;border-bottom:1px solid rgba(148,163,184,0.25);">Nome</th>
+                            <th style="padding:0.5rem;border-bottom:1px solid rgba(148,163,184,0.25);">Codice DCS</th>
+                            <th style="padding:0.5rem;border-bottom:1px solid rgba(148,163,184,0.25);">Piste</th>
+                            <th style="padding:0.5rem;border-bottom:1px solid rgba(148,163,184,0.25);">TACAN</th>
+                            <th style="padding:0.5rem;border-bottom:1px solid rgba(148,163,184,0.25);">Frequenze</th>
+                            <th style="padding:0.5rem;border-bottom:1px solid rgba(148,163,184,0.25);text-align:right;">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for airport in airports %}
+                            <tr>
+                                <td style="padding:0.6rem;border-bottom:1px solid rgba(148,163,184,0.15);font-weight:600;">{{ airport.name }}</td>
+                                <td style="padding:0.6rem;border-bottom:1px solid rgba(148,163,184,0.15);">{{ airport.dcsCode }}</td>
+                                <td style="padding:0.6rem;border-bottom:1px solid rgba(148,163,184,0.15);font-size:0.9rem;">
+                                    {% for runway in airport.runways %}
+                                        <div>RWY {{ runway.number }} • {{ runway.length|number_format(0, '.', ' ') }} m</div>
+                                    {% endfor %}
+                                </td>
+                                <td style="padding:0.6rem;border-bottom:1px solid rgba(148,163,184,0.15);">{{ airport.tacan ?? '—' }}</td>
+                                <td style="padding:0.6rem;border-bottom:1px solid rgba(148,163,184,0.15);font-size:0.9rem;">
+                                    {% for frequency in airport.frequencies %}
+                                        <div>{{ frequency }}</div>
+                                    {% endfor %}
+                                </td>
+                                <td style="padding:0.6rem;border-bottom:1px solid rgba(148,163,184,0.15);text-align:right;">
+                                    <a href="{{ path('admin_airports_edit', {id: airport.id}) }}" style="margin-right:0.5rem;color:#38bdf8;text-decoration:none;">Modifica</a>
+                                    <form action="{{ path('admin_airports_delete', {id: airport.id}) }}" method="post" style="display:inline;">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_airport_' ~ airport.id) }}">
+                                        <button type="submit" onclick="return confirm('Confermi l\'eliminazione di {{ airport.name }}?');" style="background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.5);color:#fecaca;border-radius:4px;padding:0.3rem 0.6rem;cursor:pointer;">Elimina</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
